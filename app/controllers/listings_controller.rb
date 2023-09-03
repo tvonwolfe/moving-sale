@@ -1,9 +1,15 @@
 class ListingsController < ApplicationController
   before_action :set_listing, only: %i[show edit update destroy]
+  before_action :set_category, only: %i[index create]
 
   # GET /listings or /listings.json
   def index
-    @listings = Listing.all
+    @listings = if @category.present?
+                  Listing.where(category: @category)
+                else
+                  Listing.all
+                end
+    @listings.published
   end
 
   # GET /listings/1 or /listings/1.json
@@ -19,7 +25,7 @@ class ListingsController < ApplicationController
 
   # POST /listings or /listings.json
   def create
-    @listing = Listing.new(listing_params)
+    @listing = Listing.new(**listing_params, is_published: true, category: @category)
 
     respond_to do |format|
       if @listing.save
@@ -62,8 +68,17 @@ class ListingsController < ApplicationController
     @listing = Listing.find(params[:id])
   end
 
+  def set_category
+    @category = Category.find_or_create_by!(name: category_params[:category_name])
+  end
+
   # Only allow a list of trusted parameters through.
   def listing_params
-    params.fetch(:listing, {})
+    params.require(:listing).permit(:title, :price, :description, images: [])
+  end
+
+  def category_params
+    params[:category_name] = params.dig(:listing, :category_name) unless params.key? :category_name
+    params.permit(:category_name)
   end
 end

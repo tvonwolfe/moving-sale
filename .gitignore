@@ -34,3 +34,6 @@
 !/app/assets/builds/.keep
 
 .env.development
+
+/node_modules
+.byebug_history

@@ -11,7 +11,35 @@
     </div>
   <% end %>
 
-  <div class="inline">
-    <%= form.submit class: "rounded-lg py-3 px-5 bg-blue-600 text-white inline-block font-medium cursor-pointer" %>
+  <div>
+    <div class="my-4 w-full">
+      <%= form.label :title, class: "font-bold" %>
+      <%= form.text_field :title, required: true, placeholder: "A Clever Title", class: "w-full h-10 px-4 rounded border border-solid border-stone-400" %>
+    </div>
+    <div class="mt-4 w-full flex flex-col">
+      <%= form.label :price, class: "font-bold" %>
+      <%= form.text_field :price, required: true, placeholder: "10", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
+    </div>
+    <div class="mt-4 w-full flex flex-col">
+      <%= form.label :category_name, class: "font-bold" %>
+      <%= form.text_field :category_name, required: true, list:"category-name", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
+      <datalist id="category-name">
+        <%= options_for_select(Category.pluck(:name).map { |name| [name, name] }) %>
+      </datalist>
+    </div>
+    <div class="mt-4 w-full flex flex-col">
+      <%= render 'shared/markdown_area', locals: { form: form, listing: listing } %>
+    </div>
+    <div class="mt-4 w-full flex flex-col">
+      <%= form.label :images, class: "font-bold" %>
+      <%= form.file_field :images, multiple: true, accept: 'image/png,image/gif,image/jpeg' %>
+    </div>
+  </div>
+  <div>
+    <div class="mx-auto w-full flex flex-row-reverse">
+      <div class="w-60">
+        <%= render 'shared/submit', locals: { form: form, cta: "Publish" } %>
+      </div>
+    </div>
   </div>
 <% end %>

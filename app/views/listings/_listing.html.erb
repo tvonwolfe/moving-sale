@@ -1,7 +1,6 @@
-<div id="<%= dom_id listing %>">
-  <% if action_name != "show" %>
-    <%= link_to "Show this listing", listing, class: "rounded-lg py-3 px-5 bg-gray-100 inline-block font-medium" %>
-    <%= link_to 'Edit this listing', edit_listing_path(listing), class: "rounded-lg py-3 ml-2 px-5 bg-gray-100 inline-block font-medium" %>
-    <hr class="mt-6">
-  <% end %>
+<div id="<%= dom_id listing %>" class="border border-solid border-stone-400 rounded my-4 sm:mx-4">
+  <div class="flex m-4 sm:justify-between flex-col sm:flex-row text-stone-600 text-3xl">
+    <h1 class="font-light"><%= listing.title %></h1>
+    <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
+  </div>
 </div>

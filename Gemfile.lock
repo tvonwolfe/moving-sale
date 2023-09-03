@@ -116,6 +116,8 @@ GEM
     jbuilder (2.11.5)
       actionview (>= 5.0.0)
       activesupport (>= 5.0.0)
+    jsbundling-rails (1.1.2)
+      railties (>= 6.0.0)
     json (2.6.3)
     jwt (2.7.1)
     kramdown (2.4.0)
@@ -140,6 +142,8 @@ GEM
     method_source (1.0.0)
     mini_mime (1.1.5)
     minitest (5.19.0)
+    money (6.16.0)
+      i18n (>= 0.6.4, <= 2)
     msgpack (1.7.2)
     net-imap (0.3.7)
       date
@@ -313,8 +317,10 @@ DEPENDENCIES
   hiredis
   importmap-rails
   jbuilder
+  jsbundling-rails
   jwt
   lograge
+  money (~> 6.16)
   pg (~> 1.1)
   puma (~> 5.0)
   rails (~> 7.0.7)

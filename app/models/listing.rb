@@ -12,4 +12,15 @@ class Listing < ApplicationRecord
   validates :is_sold, inclusion: { in: [true, false] }
   validates :is_published, inclusion: { in: [true, false] }
   validates :description, length: { maximum: MAX_PASSWORD_LENGTH_ALLOWED }
+
+  scope :sold, -> { where(is_sold: true) }
+  scope :published, -> { where(is_published: true) }
+
+  def formatted_price
+    Money.from_amount(price, :eur).format
+  end
+
+  def sold?
+    is_sold
+  end
 end
