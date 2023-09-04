@@ -1,4 +1,6 @@
 class ListingsController < ApplicationController
+  include ActiveStorage::SetCurrent
+
   before_action :set_listing, only: %i[show edit update destroy]
   before_action :set_category, only: %i[index create]
 

@@ -85,3 +85,7 @@ gem 'cancancan'
 gem 'jwt'
 gem 'lograge'
 gem 'tailwindcss-rails'
+
+gem "money", "~> 6.16"
+
+gem "image_processing", "~> 1.12"

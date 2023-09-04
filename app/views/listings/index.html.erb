@@ -1,4 +1,4 @@
-<div class="w-full">
+<div class="w-full mb-20">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
   <% end %>
@@ -7,7 +7,11 @@
     <h1 class="font-light text-4xl text-stone-700"><%= @category.name.capitalize %></h1>
   </div>
 
-  <div id="listings" class="grid min-w-full grid-cols-1 sm:grid-cols-2 px-4">
-    <%= render @listings %>
+  <div id="listings" class="grid min-w-full grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 px-4">
+    <% @listings.each do |listing| %>
+      <% cache_unless logged_in?, listing do %>
+        <%= render listing %>
+      <% end %>
+    <% end %>
   </div>
 </div>
