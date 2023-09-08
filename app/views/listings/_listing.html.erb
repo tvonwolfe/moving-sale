@@ -7,7 +7,7 @@
     <div class="swiper-wrapper h-full w-full">
       <% listing.images.each do |image| %>
         <div class="swiper-slide">
-          <%= image_tag url_for(image.representation(resize_to_limit: [500, 500]).processed.url), class: "m-auto" %>
+          <%= image_tag url_for(image), class: "m-auto" %>
         </div>
       <% end %>
     </div>

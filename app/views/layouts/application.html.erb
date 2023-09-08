@@ -18,6 +18,9 @@
   </head>
 
   <body class="h-full">
+    <%if logged_in? %>
+      <%= render 'admin/header' %>
+    <% end %>
     <div class="min-h-full h-auto flex flex-col sm:flex-row">
       <%= render 'shared/nav' %>
       <main class="h-full w-full sm:w-5/6">

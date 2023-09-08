@@ -1,8 +1,13 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  resources :listings
+  namespace :admin do
+    get :login, to: 'auth#show'
+    post :login, to: 'auth#login'
+    get :logout, to: 'auth#logout'
+  end
 
+  resources :listings
   resources :categories, param: :name, only: [] do
     resources :listings
   end

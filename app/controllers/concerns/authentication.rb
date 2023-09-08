@@ -26,6 +26,10 @@ module Authentication
     current_user.present?
   end
 
+  def authorize!
+    redirect_to :root unless logged_in?
+  end
+
   private
 
   def auth_cookie

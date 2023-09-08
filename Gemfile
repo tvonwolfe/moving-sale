@@ -86,6 +86,8 @@ gem 'jwt'
 gem 'lograge'
 gem 'tailwindcss-rails'
 
-gem "money", "~> 6.16"
+gem 'money', '~> 6.16'
 
-gem "image_processing", "~> 1.12"
+gem 'image_processing', '~> 1.12'
+
+gem 'aws-sdk-s3', '~> 1.134', require: false

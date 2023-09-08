@@ -1,0 +1,31 @@
+<%= content_for :title, "Sign In" %>
+<div class="min-h-screen m-auto w-80">
+<div class="h-80 m-auto">
+  <%= form_with url: admin_login_path do |form| %>
+    <div class="my-4 w-full">
+      <div class="font-bold">
+        <%= form.label :email %>
+      </div>
+      <div class="w-full">
+        <%= form.email_field :email, 
+          required: true,
+          placeholder: 'name@example.com',
+          class: "w-full h-10 px-4 rounded border border-solid border-stone-400" 
+        %>
+      </div>
+    </div>
+    <div class="my-4 w-full">
+      <div class="font-bold">
+        <%= form.label :password %>
+      </div>
+      <div class="w-full">
+        <%= form.password_field :password, 
+          required: true,
+          placeholder: "Password",
+          class: "w-full h-10 px-4 rounded border border-solid border-stone-400" 
+        %>
+      </div>
+    </div>
+    <%= render 'shared/submit', locals: { form: form, cta: "Sign In"} %>
+  <% end %>
+</div>
