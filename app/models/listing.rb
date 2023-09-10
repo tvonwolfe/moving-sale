@@ -23,4 +23,8 @@ class Listing < ApplicationRecord
   def sold?
     is_sold
   end
+
+  def published?
+    is_published
+  end
 end

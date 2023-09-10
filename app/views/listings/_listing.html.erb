@@ -1,21 +1,27 @@
 <div id="<%= dom_id listing %>" class="flex flex-col border border-solid border-stone-400 rounded my-4 sm:mx-4 justify-between">
-  <div 
+  <div
     data-controller="carousel" 
-    data-carousel-options-value='{ "spaceBetween": 16, "navigation": { "nextEl": ".next-<%= listing.id %>", "prevEl": ".prev-<%= listing.id %>"} }'
-    class="swiper h-full w-full"
+    data-carousel-options-value='{ "spaceBetween": 16, "pagination": { "el": ".pagination-<%= listing.id %>", "clickable": true, "type": "bullets" }, "navigation": { "nextEl": ".next-<%= listing.id %>", "prevEl": ".prev-<%= listing.id %>"} }'
+    class="swiper h-full w-full swiper-custom"
   >
     <div class="swiper-wrapper h-full w-full">
       <% listing.images.each do |image| %>
         <div class="swiper-slide">
-          <%= image_tag url_for(image), class: "m-auto" %>
+          <%= image_tag image.representation(resize_to_limit: [500, 500]), class: "m-auto", loading: "lazy" %>
         </div>
       <% end %>
     </div>
-    <div class="swiper-button-prev prev-<%= listing.id %>"></div>
-    <div class="swiper-button-next next-<%= listing.id %>"></div>
+    <div class="swiper-pagination pagination-<%=listing.id %>"></div>
+    <div class="invisible sm:visible swiper-button-prev prev-<%= listing.id %>"></div>
+    <div class="invisible sm:visible swiper-button-next next-<%= listing.id %>"></div>
   </div>
-  <div class="flex  justify-self-end m-4 justify-between sm:flex-row text-stone-600 text-lg sm:text-3xl max-h-10">
-    <h1 class="font-light"><%= listing.title %></h1>
-    <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
+  <div class="flex flex-col">
+    <div class="flex justify-self-end m-4 justify-between sm:flex-row text-stone-600 text-lg sm:text-3xl max-h-10">
+      <h1 class="font-light"><%= listing.title %></h1>
+      <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
+    </div>
+    <% if logged_in? %>
+      <%= render "admin_view", locals: { listing: listing } %>
+    <% end %>
   </div>
 </div>

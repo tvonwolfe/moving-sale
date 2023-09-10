@@ -1,0 +1,19 @@
+<% listing = locals[:listing] %>
+<% status_str = "#{listing.published? ? '' : 'not '}published".upcase %>
+<% badge_background = listing.published? ? "bg-green-700" : "bg-gray-500" %>
+
+<div class="mb-4 mx-4 flex flex-row justify-between">
+  <span class="<%= badge_background %> py-1 px-2 text-sm rounded text-stone-100">
+    <%= link_to status_str, 
+      listing.published? ? unpublish_listing_path(listing) : publish_listing_path(listing),
+      data: { turbo_method: :post }
+    %>
+  </span>
+  <div class="flex flex-row justify-end">
+    <%= link_to image_tag("delete-icon.svg", class: "m-auto max-w-6 max-h-6"), listing_path(listing),
+      data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }
+    %>
+    <span class="mx-2">|</span>
+    <%= link_to image_tag("edit-icon.png", class: "m-auto max-w-6 max-h-6"), edit_listing_path(listing) %>
+  </div>
+</div>

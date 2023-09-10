@@ -3,7 +3,7 @@
 class ListingsController < ApplicationController
   include ActiveStorage::SetCurrent
 
-  before_action :set_listing, only: %i[show edit update destroy]
+  before_action :set_listing, only: %i[show edit update destroy publish unpublish]
   before_action :set_category, only: %i[index create]
   before_action :authorize!, except: %i[index show]
 
@@ -14,7 +14,17 @@ class ListingsController < ApplicationController
                 else
                   Listing.all
                 end
-    @listings.published
+    logged_in? ? @listings : @listings.published
+  end
+
+  def publish
+    @listing.update(is_published: true)
+    redirect_to category_listings_url(@listing.category)
+  end
+
+  def unpublish
+    @listing.update(is_published: false)
+    redirect_to category_listings_url(@listing.category)
   end
 
   # GET /listings/1 or /listings/1.json
@@ -30,7 +40,7 @@ class ListingsController < ApplicationController
 
   # POST /listings or /listings.json
   def create
-    @listing = Listing.new(**listing_params, is_published: true, category: @category)
+    @listing = Listing.new(**listing_params, is_published: false, category: @category)
 
     respond_to do |format|
       if @listing.save

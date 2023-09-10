@@ -19,3 +19,11 @@
   justify-content: center;
   align-items: center;
 }
+
+.swiper-custom{
+    --add-bottom: 40px;
+    padding-bottom: var(--add-bottom);
+}
+.swiper-custom [class^="swiper-button-"]{
+    top: calc(50% - var(--add-bottom) / 2);
+}

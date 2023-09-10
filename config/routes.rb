@@ -7,7 +7,13 @@ Rails.application.routes.draw do
     get :logout, to: 'auth#logout'
   end
 
-  resources :listings
+  resources :listings do
+    member do
+      post :publish
+      post :unpublish
+    end
+  end
+
   resources :categories, param: :name, only: [] do
     resources :listings
   end
