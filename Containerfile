@@ -3,7 +3,7 @@ FROM ruby:3.2.2
 ADD . /moving-sale
 WORKDIR /moving-sale
 
-RUN apt-get update 
+RUN apt-get update
 RUN apt-get -y install vim vips
 
 RUN bundle config set --local without 'development test'
