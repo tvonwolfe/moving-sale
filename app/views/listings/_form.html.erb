@@ -27,9 +27,9 @@
         <%= options_for_select(Category.pluck(:name).map { |name| [name, name] }) %>
       </datalist>
     </div>
-    <div class="mt-4 w-full flex flex-col">
-      <%= render 'shared/markdown_area', locals: { form: form, listing: listing } %>
-    </div>
+    <%# <div class="mt-4 w-full flex flex-col"> %>
+    <%#   <%= render 'shared/markdown_area', locals: { form: form, listing: listing } %1> %>
+    <%# </div> %>
     <div class="mt-4 w-full flex flex-col">
       <%= form.label :images, class: "font-bold" %>
       <%= form.file_field :images, multiple: true, accept: 'image/png,image/gif,image/jpeg' %>
