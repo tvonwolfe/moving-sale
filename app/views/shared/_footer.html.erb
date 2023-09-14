@@ -1,6 +1,6 @@
 <footer class="flex w-full bg-stone-700 text-stone-300 h-16">
   <div class="my-auto px-4">
-    <p class="font-bold">WhatsApp: <a href="tel:+31648481466">+31 6 48 48 14 66</a></p>
-    <p class="font-bold">Email: <a class="underline" href="mailto:tonyvonwolfe@gmail.com">tonyvonwolfe@gmail.com</a><p>
+    <p class="font-bold">WhatsApp: <a href="tel:<%= ENV.fetch("PHONE_NUMBER") %>"><%= ENV.fetch("PHONE_NUMBER") %></a></p>
+    <p class="font-bold">Email: <a class="underline" href="mailto:<%= ENV.fetch("EMAIL") %>"><%= ENV.fetch("EMAIL") %></a><p>
   </div>
 </footer>

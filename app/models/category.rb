@@ -5,7 +5,13 @@ class Category < ApplicationRecord
 
   validates :name, presence: true
 
+  scope :empty, -> { where.missing(:listings) }
+
   def to_param
     name
+  end
+
+  def empty?
+    listings.count.zero?
   end
 end

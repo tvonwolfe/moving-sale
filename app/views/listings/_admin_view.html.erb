@@ -1,14 +1,24 @@
 <% listing = locals[:listing] %>
-<% status_str = "#{listing.published? ? '' : 'not '}published".upcase %>
-<% badge_background = listing.published? ? "bg-green-700" : "bg-gray-500" %>
+<% publish_status_str = "#{listing.published? ? '' : 'not '}published".upcase %>
+<% publish_status_badge_bg = listing.published? ? "bg-green-700" : "bg-gray-500" %>
+<% sold_status_str = listing.sold? ? "RE-LIST" : "MARK SOLD" %>
+<% sold_status_badge_bg = listing.sold? ? "bg-gray-500" : "bg-blue-600" %>
 
 <div class="mb-4 mx-4 flex flex-row justify-between">
-  <span class="<%= badge_background %> py-1 px-2 text-sm rounded text-stone-100">
-    <%= link_to status_str, 
-      listing.published? ? unpublish_listing_path(listing) : publish_listing_path(listing),
-      data: { turbo_method: :post }
-    %>
-  </span>
+  <div>
+    <span class="<%= publish_status_badge_bg %> py-1 px-2 text-sm rounded text-stone-100">
+      <%= link_to publish_status_str, 
+        listing.published? ? unpublish_listing_path(listing) : publish_listing_path(listing),
+        data: { turbo_method: :post }
+      %>
+    </span>
+    <span class="mx-2"></span>
+    <span class="<%= sold_status_badge_bg %> py-1 px-2 text-sm rounded text-stone-100">
+      <%= link_to sold_status_str, listing.sold? ? re_list_listing_path(listing) : sold_listing_path(listing),
+        data: { turbo_method: :post } 
+      %>
+    </span>
+  </div>
   <div class="flex flex-row justify-end">
     <%= link_to image_tag("delete-icon.svg", class: "m-auto max-w-6 max-h-6"), listing_path(listing),
       data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }

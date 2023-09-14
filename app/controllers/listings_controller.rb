@@ -3,9 +3,10 @@
 class ListingsController < ApplicationController
   include ActiveStorage::SetCurrent
 
-  before_action :set_listing, only: %i[show edit update destroy publish unpublish]
+  before_action :set_listing, except: %i[index new create]
   before_action :set_category, only: %i[index create]
   before_action :authorize!, except: %i[index show]
+  before_action :purge_empty_categories!, only: %i[update destroy]
 
   # GET /listings or /listings.json
   def index
@@ -27,6 +28,16 @@ class ListingsController < ApplicationController
     redirect_to category_listings_url(@listing.category)
   end
 
+  def sold
+    @listing.update(is_sold: true)
+    redirect_to category_listings_url(@listing.category)
+  end
+
+  def re_list
+    @listing.update(is_sold: false)
+    redirect_to category_listings_url(@listing.category)
+  end
+
   # GET /listings/1 or /listings/1.json
   def show; end
 
@@ -44,7 +55,9 @@ class ListingsController < ApplicationController
 
     respond_to do |format|
       if @listing.save
-        format.html { redirect_to listing_url(@listing), notice: 'Listing was successfully created.' }
+        format.html do
+          redirect_to category_listings_url(@listing.category), notice: 'Listing was successfully created.'
+        end
         format.json { render :show, status: :created, location: @listing }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -57,7 +70,9 @@ class ListingsController < ApplicationController
   def update
     respond_to do |format|
       if @listing.update(listing_params)
-        format.html { redirect_to listing_url(@listing), notice: 'Listing was successfully updated.' }
+        format.html do
+          redirect_to category_listings_url(@listing.category), notice: 'Listing was successfully updated.'
+        end
         format.json { render :show, status: :ok, location: @listing }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -70,8 +85,12 @@ class ListingsController < ApplicationController
   def destroy
     @listing.destroy
 
+    path = @listing.category.empty? ? :root : category_listings_url(@listing.category)
+
     respond_to do |format|
-      format.html { redirect_to listings_url, notice: 'Listing was successfully destroyed.' }
+      format.html do
+        redirect_to path, notice: 'Listing was successfully destroyed.'
+      end
       format.json { head :no_content }
     end
   end
@@ -89,11 +108,27 @@ class ListingsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def listing_params
-    params.require(:listing).permit(:title, :price, :description, images: [])
+    listing_params = params.require(:listing).permit(:title, :price, :description, images: [])
+    remove_blank_params!(listing_params) if action_name.to_sym == :update
+
+    listing_params
   end
 
   def category_params
     params[:category_name] = params.dig(:listing, :category_name) unless params.key? :category_name
     params.permit(:category_name)
+  end
+
+  def remove_blank_params!(param_list)
+    param_list.each_key do |key|
+      if param_list[key].blank? ||
+         (param_list[key].is_a?(Array) && param_list[key].all?(&:blank?))
+        param_list.delete(key)
+      end
+    end
+  end
+
+  def purge_empty_categories!
+    Category.empty.destroy_all
   end
 end

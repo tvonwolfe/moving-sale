@@ -27,3 +27,7 @@
 .swiper-custom [class^="swiper-button-"]{
     top: calc(50% - var(--add-bottom) / 2);
 }
+
+#mobile-nav {
+  height: 5rem;
+}

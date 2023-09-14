@@ -1,9 +1,48 @@
-<div class="h-20 p-5 w-full bg-stone-300 sm:hidden">
-  <div class="my-auto">
+<!-- mobile nav -->
+<script>
+  document.addEventListener("DOMContentLoaded", function(event) {
+    window.menuOpen = false;
+
+    const navMenuListElement = document.getElementById("nav-menu-list");
+    const { height } = navMenuListElement.getBoundingClientRect();
+    window.navHeight = height
+  })
+</script>
+<script>
+  function calculatePixels(remHeight) {
+    return remHeight * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  }
+
+  function toggleMobileMenu() {
+    const navHeader = document.getElementById("mobile-nav");
+    const openedNavHeight = calculatePixels(8) + window.navHeight;
+    if (menuOpen) {
+      window.menuOpen = false
+      navHeader.style.height = "5rem";
+    } else {
+      window.menuOpen = true
+      navHeader.style.height = `${openedNavHeight}px`
+    }
+  }
+</script>
+<div id="mobile-nav" class="transition-height ease-in-out p-5 w-full bg-stone-300 sm:hidden overflow-hidden">
+  <div class="flex my-auto justify-between">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>
+    <div onclick="toggleMobileMenu()" class="flex flex-col justify-evenly h-10 w-14 rounded border border-solid border-stone-500 my-auto hover:cursor-pointer">
+      <div class="mx-auto w-6 border border-solid border-stone-500 rounded"></div>
+      <div class="mx-auto w-6 border border-solid border-stone-500 rounded"></div>
+      <div class="mx-auto w-6 border border-solid border-stone-500 rounded"></div>
+    </div>
+  </div>
+  <div id="nav-menu-list" class="flex-col m-5 flex">
+    <%= render "shared/nav_item", locals: { title: "Home", path: root_path } %>
+    <% Category.all.map do |category| %>
+      <%= render "shared/nav_item", locals: { title: category.name.capitalize, path: category_listings_path(category) } %>
+    <% end %>
   </div>
 </div>
 
+<!-- desktop nav -->
 <nav class="hidden min-h-full sm:flex flex-col p-5 w-full sm:w-1/6 bg-stone-300">
   <div class="sm:m-5 sm:mb-8 my-auto">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>

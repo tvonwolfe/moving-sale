@@ -11,6 +11,9 @@ Rails.application.routes.draw do
     member do
       post :publish
       post :unpublish
+
+      post :sold
+      post :re_list
     end
   end
 
