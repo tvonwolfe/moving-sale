@@ -1,5 +1,5 @@
 <% listing = locals[:listing] %>
-<% publish_status_str = "#{listing.published? ? '' : 'not '}published".upcase %>
+<% publish_status_str = "#{listing.published? ? '' : 'un'}published".upcase %>
 <% publish_status_badge_bg = listing.published? ? "bg-green-700" : "bg-gray-500" %>
 <% sold_status_str = listing.sold? ? "RE-LIST" : "MARK SOLD" %>
 <% sold_status_badge_bg = listing.sold? ? "bg-gray-500" : "bg-blue-600" %>
@@ -12,7 +12,7 @@
         data: { turbo_method: :post }
       %>
     </span>
-    <span class="mx-2"></span>
+    <span class="mx-1.5 sm:mx-2"></span>
     <span class="<%= sold_status_badge_bg %> py-1 px-2 text-sm rounded text-stone-100">
       <%= link_to sold_status_str, listing.sold? ? re_list_listing_path(listing) : sold_listing_path(listing),
         data: { turbo_method: :post } 

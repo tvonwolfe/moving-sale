@@ -1,6 +1,6 @@
 <% @path = locals[:path] %>
 <% @title = locals[:title] %>
 <% @selection_classes = current_page?(@path) ? 'bg-stone-700 text-stone-100 font-bold' : 'bg-stone-300 text-stone-700' %>
-<span class="my-3">
+<span class="my-3" onclick="toggleMobileMenu()">
   <%= link_to @title, @path, class: "#{@selection_classes} py-1 px-2 text-xl rounded" %>
 </span>
