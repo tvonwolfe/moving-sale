@@ -1,7 +1,9 @@
 <!-- mobile nav -->
 <script>
   document.addEventListener("DOMContentLoaded", function(event) {
-    window.menuOpen = false;
+    if (typeof window.menuOpen === "undefined") {
+      window.menuOpen = false;
+    }
 
     const navMenuListElement = document.getElementById("nav-menu-list");
     const { height } = navMenuListElement.getBoundingClientRect();
@@ -16,7 +18,7 @@
   function toggleMobileMenu() {
     const navHeader = document.getElementById("mobile-nav");
     const openedNavHeight = calculatePixels(8) + window.navHeight;
-    if (menuOpen) {
+    if (window.menuOpen) {
       window.menuOpen = false
       navHeader.style.height = "5rem";
     } else {
