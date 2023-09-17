@@ -5,9 +5,9 @@
     class="swiper h-full w-full swiper-custom"
   >
     <div class="swiper-wrapper h-full w-full">
-      <% listing.images.each do |image| %>
+      <% listing.images.with_all_variant_records.each do |image| %>
         <div class="swiper-slide">
-          <%= image_tag image.representation(resize_to_limit: [500, 500]), class: "m-auto", loading: "lazy" %>
+          <%= image_tag image.representation(resize_to_limit: [500, 500]).processed.url, class: "m-auto", loading: "lazy" %>
         </div>
       <% end %>
     </div>
