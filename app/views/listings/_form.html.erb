@@ -32,7 +32,7 @@
     <%# </div> %>
     <div class="mt-4 w-full flex flex-col">
       <%= form.label :images, class: "font-bold" %>
-      <%= form.file_field :images, multiple: true, accept: 'image/png,image/gif,image/jpeg' %>
+      <%= form.file_field :images, multiple: true, direct_upload: true, accept: 'image/png,image/gif,image/jpeg' %>
     </div>
   </div>
   <div>
