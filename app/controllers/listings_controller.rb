@@ -6,7 +6,7 @@ class ListingsController < ApplicationController
   before_action :set_listing, except: %i[index new create]
   before_action :set_category, only: %i[index create]
   before_action :authorize!, except: %i[index show]
-  before_action :purge_empty_categories!, only: %i[update destroy]
+  after_action :purge_empty_categories!, only: %i[update destroy]
 
   # GET /listings or /listings.json
   def index
