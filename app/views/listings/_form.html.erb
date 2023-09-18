@@ -18,7 +18,7 @@
     </div>
     <div class="mt-4 w-full flex flex-col">
       <%= form.label :price, class: "font-bold" %>
-      <%= form.text_field :price, required: true, placeholder: "10", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
+      <%= form.text_field :price, required: true, type: "number", pattern:"[0-9]*", placeholder: "10", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
     </div>
     <div class="mt-4 w-full flex flex-col">
       <%= form.label :category_name, class: "font-bold" %>
