@@ -27,7 +27,7 @@
     }
   }
 </script>
-<div id="mobile-nav" class="transition-height ease-in-out p-5 w-full bg-stone-300 sm:hidden overflow-hidden">
+<div id="mobile-nav" class="transition-height ease-in-out p-5 w-full bg-stone-300 lg:hidden overflow-hidden">
   <div class="flex my-auto justify-between">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>
     <div onclick="toggleMobileMenu()" class="flex flex-col justify-evenly h-10 w-14 rounded border border-solid border-stone-500 my-auto hover:cursor-pointer">
@@ -45,7 +45,7 @@
 </div>
 
 <!-- desktop nav -->
-<nav class="hidden min-h-full sm:flex flex-col p-5 w-full sm:w-1/6 bg-stone-300">
+<nav class="hidden min-h-full lg:flex flex-col p-5 w-full lg:w-1/5 bg-stone-300">
   <div class="sm:m-5 sm:mb-8 my-auto">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>
   </div>

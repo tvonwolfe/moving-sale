@@ -72,6 +72,7 @@ group :test do
 end
 
 gem 'cancancan'
+gem 'commonmarker'
 gem 'jwt'
 gem 'lograge'
 gem 'tailwindcss-rails'

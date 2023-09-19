@@ -21,7 +21,7 @@
 }
 
 .swiper-custom{
-    --add-bottom: 40px;
+    --add-bottom: 35px;
     padding-bottom: var(--add-bottom);
 }
 .swiper-custom [class^="swiper-button-"]{

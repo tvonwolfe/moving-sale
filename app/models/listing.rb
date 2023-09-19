@@ -11,7 +11,7 @@ class Listing < ApplicationRecord
   validates :price, numericality: true, presence: true
   validates :is_sold, inclusion: { in: [true, false] }
   validates :is_published, inclusion: { in: [true, false] }
-  validates :description, length: { maximum: MAX_PASSWORD_LENGTH_ALLOWED }
+  validates :description, length: { maximum: MAX_DESCRIPTION_LENGTH }
 
   scope :sold, -> { where(is_sold: true) }
   scope :published, -> { where(is_published: true) }
@@ -26,5 +26,9 @@ class Listing < ApplicationRecord
 
   def published?
     is_published
+  end
+
+  def html_description
+    CommonMarker.render_html(description) if description.present?
   end
 end

@@ -3,7 +3,7 @@
     data-controller="carousel" 
     data-carousel-options-value='{ "spaceBetween": 16, "pagination": { "el": ".pagination-<%= listing.id %>", "clickable": true, "type": "bullets" }, "navigation": { "nextEl": ".next-<%= listing.id %>", "prevEl": ".prev-<%= listing.id %>"} }'
     class="swiper h-full w-full swiper-custom"
-  >
+    >
     <div class="swiper-wrapper h-full w-full">
       <% listing.images.with_all_variant_records.each do |image| %>
         <div class="swiper-slide">
@@ -16,9 +16,16 @@
     <div class="invisible sm:visible swiper-button-next next-<%= listing.id %>"></div>
   </div>
   <div class="flex flex-col">
-    <div class="flex justify-self-end m-4 justify-between sm:flex-row text-stone-600 text-lg sm:text-3xl max-h-10">
-      <h1 class="font-light"><%= listing.title %></h1>
-      <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
+    <div class="flex flex-row justify-between">
+      <div class="mx-4 mb-2 text-stone-600 text-lg sm:text-xl max-h-20">
+        <h1 class="font-light"><%= listing.title %></h1>
+      </div>
+      <div class="mx-4 mb-2 text-stone-600 text-lg sm:text-xl">
+        <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
+      </div>
+    </div>
+    <div class="mx-4 mb-2 prose italic">
+      <%= sanitize listing.html_description %>
     </div>
     <% if logged_in? %>
       <%= render "admin_view", locals: { listing: listing } %>
