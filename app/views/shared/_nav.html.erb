@@ -39,7 +39,7 @@
   <div id="nav-menu-list" class="flex-col m-5 flex">
     <%= render "shared/nav_item", locals: { title: "Home", path: root_path } %>
     <% Category.all.map do |category| %>
-      <%= render "shared/nav_item", locals: { title: category.name.capitalize, path: category_listings_path(category) } %>
+      <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
     <% end %>
   </div>
 </div>
