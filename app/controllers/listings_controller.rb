@@ -5,7 +5,9 @@ class ListingsController < ApplicationController
 
   before_action :set_listing, except: %i[index new create]
   before_action :set_category, only: :index
+  before_action :find_or_create_category, only: :create
   before_action :authorize!, except: %i[index show]
+
   after_action :purge_empty_categories!, only: %i[update destroy]
 
   # GET /listings or /listings.json
@@ -51,12 +53,12 @@ class ListingsController < ApplicationController
 
   # POST /listings or /listings.json
   def create
-    @listing = Listing.new(**listing_params, is_published: false, category_attributes: category_params)
+    @listing = Listing.new(**listing_params, is_published: false, category: @category)
 
     respond_to do |format|
       if @listing.save
         format.html do
-          redirect_to category_listings_url(@listing.category), notice: 'Listing was successfully created.'
+          redirect_to category_listings_url(@category), notice: 'Listing was successfully created.'
         end
         format.json { render :show, status: :created, location: @listing }
       else
@@ -104,6 +106,10 @@ class ListingsController < ApplicationController
 
   def set_category
     @category = Category.find_by!(category_params)
+  end
+
+  def find_or_create_category
+    @category = Category.find_or_create_by!(category_params)
   end
 
   # Only allow a list of trusted parameters through.
