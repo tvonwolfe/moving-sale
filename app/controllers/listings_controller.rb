@@ -4,7 +4,7 @@ class ListingsController < ApplicationController
   include ActiveStorage::SetCurrent
 
   before_action :set_listing, except: %i[index new create]
-  before_action :set_category, only: %i[index create]
+  before_action :set_category, only: :index
   before_action :authorize!, except: %i[index show]
   after_action :purge_empty_categories!, only: %i[update destroy]
 
@@ -51,7 +51,7 @@ class ListingsController < ApplicationController
 
   # POST /listings or /listings.json
   def create
-    @listing = Listing.new(**listing_params, is_published: false, category: @category)
+    @listing = Listing.new(**listing_params, is_published: false, category_attributes: category_params)
 
     respond_to do |format|
       if @listing.save
@@ -103,7 +103,7 @@ class ListingsController < ApplicationController
   end
 
   def set_category
-    @category = Category.find_or_create_by!(name: category_params[:category_name])
+    @category = Category.find_by!(category_params)
   end
 
   # Only allow a list of trusted parameters through.
@@ -116,7 +116,7 @@ class ListingsController < ApplicationController
 
   def category_params
     params[:category_name] = params.dig(:listing, :category_name) unless params.key? :category_name
-    params.permit(:category_name)
+    { name: params[:category_name] }
   end
 
   def remove_blank_params!(param_list)

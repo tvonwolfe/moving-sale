@@ -16,6 +16,8 @@ class Listing < ApplicationRecord
   scope :sold, -> { where(is_sold: true) }
   scope :published, -> { where(is_published: true) }
 
+  accepts_nested_attributes_for :category
+
   def formatted_price
     Money.from_amount(price, :eur).format
   end
