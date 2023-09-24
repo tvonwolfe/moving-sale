@@ -45,14 +45,14 @@
 </div>
 
 <!-- desktop nav -->
-<nav class="hidden min-h-full lg:flex flex-col p-5 w-full lg:w-1/5 bg-stone-300">
+<nav class="hidden min-h-full flex-col p-5 w-full bg-stone-300 lg:flex lg:w-1/5">
   <div class="sm:m-5 sm:mb-8 my-auto">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>
   </div>
   <div class="flex-col m-5 hidden sm:flex">
     <%= render "shared/nav_item", locals: { title: "Home", path: root_path } %>
     <% Category.all.map do |category| %>
-      <%= render "shared/nav_item", locals: { title: category.name.capitalize, path: category_listings_path(category) } %>
+      <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
     <% end %>
   </div>
 </nav>
