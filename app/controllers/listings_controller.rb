@@ -13,11 +13,10 @@ class ListingsController < ApplicationController
   # GET /listings or /listings.json
   def index
     @listings = if @category.present?
-                  Listing.where(category: @category)
+                  listing_scope.where(category: @category)
                 else
-                  Listing.all
+                  listing_scope
                 end
-    logged_in? ? @listings : @listings.published
   end
 
   def publish
@@ -136,5 +135,9 @@ class ListingsController < ApplicationController
 
   def purge_empty_categories!
     Category.empty.destroy_all
+  end
+
+  def listing_scope
+    logged_in? ? Listing.unscoped : Listing.all
   end
 end
