@@ -5,7 +5,7 @@
     <% @addendum = @category.presence&.name  %>
     <% @addendum ||= @listing.presence&.title %>
 
-    <title><%= "Moving Sale#{@addendum.present? ? " - #{@addendum.capitalize}" : ''}" %></title>
+    <title><%= "Moving Sale#{@addendum.present? ? " - #{@addendum.titleize}" : ''}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
