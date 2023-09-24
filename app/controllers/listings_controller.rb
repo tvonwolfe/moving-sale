@@ -122,7 +122,7 @@ class ListingsController < ApplicationController
 
   def category_params
     params[:category_name] = params.dig(:listing, :category_name) unless params.key? :category_name
-    { name: params[:category_name] }
+    { name: params[:category_name]&.gsub('-', ' ') }
   end
 
   def remove_blank_params!(param_list)

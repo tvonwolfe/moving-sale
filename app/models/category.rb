@@ -8,7 +8,7 @@ class Category < ApplicationRecord
   scope :empty, -> { where.missing(:listings) }
 
   def to_param
-    name
+    name.parameterize
   end
 
   def empty?
