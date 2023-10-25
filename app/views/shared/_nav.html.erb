@@ -41,15 +41,25 @@
       <% next if category.listings.published.none? && !logged_in? %>
       <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
     <% end %>
+    <div class="pt-8 text-stone-700">
+      <p>WhatsApp: <a href="tel:<%= ENV.fetch("PHONE_NUMBER") %>"><%= ENV.fetch("PHONE_NUMBER") %></a></p>
+      <p>Email: <a class="underline" href="mailto:<%= ENV.fetch("EMAIL") %>"><%= ENV.fetch("EMAIL") %></a><p>
+      <p>Facebook Messenger</p>
+    </div>
   </div>
 </div>
 
 <!-- desktop nav -->
 <nav class="hidden min-h-full flex-col p-5 w-full bg-stone-300 lg:flex lg:w-1/5">
-  <div class="sm:m-5 sm:mb-8 my-auto">
+  <div class="sm:m-5 sm:mb-5 my-auto">
     <%= link_to "Moving Sale", :root, class: "font-light text-3xl text-stone-700" %>
   </div>
   <div class="flex-col m-5 hidden sm:flex">
+    <div class="pb-8 text-stone-700">
+      <p>WhatsApp: <a href="tel:<%= ENV.fetch("PHONE_NUMBER") %>"><%= ENV.fetch("PHONE_NUMBER") %></a></p>
+      <p>Email: <a class="underline" href="mailto:<%= ENV.fetch("EMAIL") %>"><%= ENV.fetch("EMAIL") %></a><p>
+      <p>Facebook Messenger</p>
+    </div>
     <% Category.all.map do |category| %>
       <% next if category.listings.published.none? && !logged_in? %>
       <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
