@@ -13,7 +13,7 @@ class Listing < ApplicationRecord
   validates :is_published, inclusion: { in: [true, false] }
   validates :description, length: { maximum: MAX_DESCRIPTION_LENGTH }
 
-  default_scope -> { where(is_published: true).order(is_sold: :asc, price: :desc) }
+  default_scope -> { order(is_sold: :asc, price: :desc) }
 
   scope :sold, -> { where(is_sold: true) }
   scope :published, -> { where(is_published: true) }

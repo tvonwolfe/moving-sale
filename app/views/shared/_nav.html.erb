@@ -38,6 +38,7 @@
   </div>
   <div id="nav-menu-list" class="flex-col m-5 flex">
     <% Category.all.map do |category| %>
+      <% next if category.listings.published.none? && !logged_in? %>
       <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
     <% end %>
   </div>
@@ -50,6 +51,7 @@
   </div>
   <div class="flex-col m-5 hidden sm:flex">
     <% Category.all.map do |category| %>
+      <% next if category.listings.published.none? && !logged_in? %>
       <%= render "shared/nav_item", locals: { title: category.name.titleize, path: category_listings_path(category) } %>
     <% end %>
   </div>

@@ -138,6 +138,6 @@ class ListingsController < ApplicationController
   end
 
   def listing_scope
-    logged_in? ? Listing.unscoped : Listing.all
+    Listing.public_send(logged_in? ? :all : :published)
   end
 end
