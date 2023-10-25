@@ -1,3 +1,16 @@
+<script>
+  document.addEventListener('turbo:load', function(event) {
+    const listingDescriptions = document.getElementsByClassName('listing-description');
+    Array.from(listingDescriptions).forEach((descriptionElement) => {
+      const linkElements = descriptionElement.getElementsByTagName('a')
+      Array.from(linkElements).forEach((link) => {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+    });
+  });
+</script>
+
 <div id="<%= dom_id listing %>" class="flex flex-col border border-solid border-stone-400 rounded my-4 sm:mx-4 justify-between">
   <div
     data-controller="carousel" 
@@ -24,7 +37,7 @@
         <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
       </div>
     </div>
-    <div class="mx-4 mb-2 prose italic">
+    <div class="listing-description mx-4 mb-2 prose italic">
       <%= sanitize listing.html_description %>
     </div>
     <% if logged_in? %>
