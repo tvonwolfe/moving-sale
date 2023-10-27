@@ -4,6 +4,7 @@ module Authentication
   # represents a user's JWT, used for authenticating requests where required
   class Token
     include ActiveModel::Model
+    include Rails.application.routes.url_helpers
 
     validates :iat, :exp, :iss, :uid, presence: true
     validate :issued_in_past
@@ -81,7 +82,7 @@ module Authentication
     end
 
     def issuer
-      ENV.fetch('HOST_URL')
+      root_url
     end
 
     def issued_in_past

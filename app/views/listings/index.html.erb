@@ -1,18 +1,14 @@
 <script>
-  const linksOpenInNewTab = function(listingElement) {
-    const matchedElements = listingElement.getElementsByClassName('listing-description')
-    const descriptionElement = matchedElements[0];
-    const linkElements = descriptionElement.getElementsByTagName('a');
-
-    Array.from(linkElements).forEach((link) => {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    });
-
-  }
   document.addEventListener('turbo:load', function(event) {
-    const elements = document.getElementsByClassName('listing-el');
-    Array.from(elements).forEach(linksOpenInNewTab);
+    const elements = document.getElementsByClassName('listing-description')
+    Array.from(elements).forEach(function(element) {
+      const linkElements = element.getElementsByTagName('a');
+
+      Array.from(linkElements).forEach((link) => {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+    });
   });
 </script>
 
