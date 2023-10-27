@@ -126,7 +126,7 @@ class ListingsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def listing_params
-    listing_params = params.require(:listing).permit(:title, :price, :description, images: [])
+    listing_params = params.require(:listing).permit(:title, :price, :strikethrough_price, :description, images: [])
     remove_blank_params!(listing_params) if action_name.to_sym == :update
 
     listing_params

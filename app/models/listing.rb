@@ -20,8 +20,11 @@ class Listing < ApplicationRecord
 
   accepts_nested_attributes_for :category
 
-  def formatted_price
-    Money.from_amount(price, :eur).format
+  %i[price strikethrough_price].each do |price_attr|
+    define_method("formatted_#{price_attr}".to_sym) do
+      value = public_send(price_attr)
+      (value && Money.from_amount(value, :eur).format).to_s
+    end
   end
 
   def sold?

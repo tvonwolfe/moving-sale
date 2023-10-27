@@ -1,0 +1,20 @@
+<% listing = locals[:listing] %>
+<div class="flex flex-row mx-4 mb-2 text-stone-600 font-bold text-lg sm:text-xl">
+  <% if listing.sold? %>
+    <span>SOLD</span>
+  <% else %>
+      <% if listing.strikethrough_price? %>
+        <span class="text-rose-300">
+          <s><%= listing.formatted_price %></s>
+        </span>
+        <span class="mx-1"></span>
+        <span>
+          <%= listing.formatted_strikethrough_price %>
+        </span>
+      <% else %>
+        <span>
+          <%= listing.formatted_price %>
+        </span>
+      <% end %>
+  <% end %>
+</div>

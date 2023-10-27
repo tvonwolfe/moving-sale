@@ -21,6 +21,10 @@
       <%= form.number_field :price, required: true, pattern:"[0-9]*", placeholder: "10", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
     </div>
     <div class="mt-4 w-full flex flex-col">
+      <%= form.label :strikethrough_price, class: "font-bold" %>
+      <%= form.number_field :strikethrough_price, required: false, pattern:"[0-9]*", placeholder: "10", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
+    </div>
+    <div class="mt-4 w-full flex flex-col">
       <%= form.label :category_name, class: "font-bold" %>
       <%= form.text_field :category_name, required: true, value: listing&.category&.name, list:"category-name", class: "w-1/4 h-10 px-4 rounded border border-solid border-stone-400" %>
       <datalist id="category-name">

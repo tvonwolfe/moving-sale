@@ -20,15 +20,13 @@
       <div class="mx-4 mb-2 text-stone-600 text-lg sm:text-xl max-h-20">
         <h1 class="font-light"><%= listing.title %></h1>
       </div>
-      <div class="mx-4 mb-2 text-stone-600 text-lg sm:text-xl">
-        <h1 class="font-bold"><%= listing.sold? ? "SOLD" : listing.formatted_price %></h1>
-      </div>
+      <%= render "price", locals: { listing: listing } %>
     </div>
     <div class="listing-description mx-4 mb-2 prose italic">
       <%= sanitize listing.html_description %>
     </div>
     <% if logged_in? %>
-      <%= render "admin_view", locals: { listing: listing } %>
+      <%= render "admin_tools", locals: { listing: listing } %>
     <% end %>
   </div>
 </turbo-frame>
