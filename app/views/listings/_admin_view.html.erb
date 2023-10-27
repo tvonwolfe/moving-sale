@@ -24,6 +24,6 @@
       data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' }
     %>
     <span class="mx-2">|</span>
-    <%= link_to image_tag("edit-icon.png", class: "m-auto max-w-6 max-h-6"), edit_listing_path(listing) %>
+    <%= link_to image_tag("edit-icon.png", class: "m-auto max-w-6 max-h-6"), edit_listing_path(listing), data: { turbo_frame: "_top" } %>
   </div>
 </div>

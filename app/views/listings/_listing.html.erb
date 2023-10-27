@@ -1,17 +1,4 @@
-<script>
-  document.addEventListener('turbo:load', function(event) {
-    const listingDescriptions = document.getElementsByClassName('listing-description');
-    Array.from(listingDescriptions).forEach((descriptionElement) => {
-      const linkElements = descriptionElement.getElementsByTagName('a')
-      Array.from(linkElements).forEach((link) => {
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      });
-    });
-  });
-</script>
-
-<div id="<%= dom_id listing %>" class="flex flex-col border border-solid border-stone-400 rounded my-4 sm:mx-4 justify-between">
+<turbo-frame id="<%= dom_id listing %>" class="listing-el flex flex-col border border-solid border-stone-400 rounded my-4 sm:mx-4 justify-between">
   <div
     data-controller="carousel" 
     data-carousel-options-value='{ "spaceBetween": 16, "pagination": { "el": ".pagination-<%= listing.id %>", "clickable": true, "type": "bullets" }, "navigation": { "nextEl": ".next-<%= listing.id %>", "prevEl": ".prev-<%= listing.id %>"} }'
@@ -44,4 +31,4 @@
       <%= render "admin_view", locals: { listing: listing } %>
     <% end %>
   </div>
-</div>
+</turbo-frame>

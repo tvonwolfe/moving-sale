@@ -21,22 +21,34 @@ class ListingsController < ApplicationController
 
   def publish
     @listing.update(is_published: true)
-    redirect_to category_listings_url(@listing.category)
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to category_listings_url(@listing.category) }
+    end
   end
 
   def unpublish
     @listing.update(is_published: false)
-    redirect_to category_listings_url(@listing.category)
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to category_listings_url(@listing.category) }
+    end
   end
 
   def sold
     @listing.update(is_sold: true)
-    redirect_to category_listings_url(@listing.category)
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to category_listings_url(@listing.category) }
+    end
   end
 
   def re_list
     @listing.update(is_sold: false)
-    redirect_to category_listings_url(@listing.category)
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to category_listings_url(@listing.category) }
+    end
   end
 
   # GET /listings/1 or /listings/1.json
@@ -92,6 +104,7 @@ class ListingsController < ApplicationController
       format.html do
         redirect_to path, notice: 'Listing was successfully destroyed.'
       end
+      format.turbo_stream
       format.json { head :no_content }
     end
   end
