@@ -127,7 +127,7 @@ class ListingsController < ApplicationController
   # Only allow a list of trusted parameters through.
   def listing_params
     listing_params = params.require(:listing).permit(:title, :price, :strikethrough_price, :description, images: [])
-    remove_blank_params!(listing_params) if action_name.to_sym == :update
+    listing_params.delete(:images) if listing_params[:images].all?(&:blank?)
 
     listing_params
   end
@@ -135,15 +135,6 @@ class ListingsController < ApplicationController
   def category_params
     params[:category_name] = params.dig(:listing, :category_name) unless params.key? :category_name
     { name: params[:category_name]&.gsub('-', ' ') }
-  end
-
-  def remove_blank_params!(param_list)
-    param_list.each_key do |key|
-      if param_list[key].blank? ||
-         (param_list[key].is_a?(Array) && param_list[key].all?(&:blank?))
-        param_list.delete(key)
-      end
-    end
   end
 
   def purge_empty_categories!
