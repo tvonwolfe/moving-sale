@@ -80,6 +80,6 @@ gem 'money', '~> 6.16'
 
 gem 'image_processing', '~> 1.12'
 
-gem 'aws-sdk-s3', '~> 1.134', require: false
+gem 'aws-sdk-s3', '~> 1.208', require: false
 
 gem 'connection_pool', '~> 2.4'
